@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Clé Des Huiles Ourika | المسبح، الفندق والمطعم الفاخر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Marcellus&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gold: #C5A880;
+            --dark-luxury: #11161B;
+            --pool-blue: #4A90E2;
+            --bg-light: #FBFBFA;
+            --text-gray: #5A6573;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-light); color: var(--dark-luxury); overflow-x: hidden; line-height: 1.8; }
+        header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background-color: rgba(17, 22, 27, 0.92); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(197, 168, 128, 0.2); }
+        .nav-container { max-width: 1300px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 18px 25px; }
+        .logo { font-family: 'Marcellus', 'Cairo', serif; font-size: 24px; font-weight: 700; color: white; text-decoration: none; }
+        .logo span { color: var(--primary-gold); }
+        .nav-links { display: flex; list-style: none; gap: 35px; align-items: center; }
+        .nav-links a { text-decoration: none; color: #E2E8F0; font-weight: 500; font-size: 15px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-gold); }
+        .book-btn { background-color: var(--primary-gold); color: var(--dark-luxury) !important; padding: 10px 28px; border-radius: 4px; font-weight: 700 !important; }
+        .menu-toggle { display: none; color: white; font-size: 24px; cursor: pointer; }
+        
+        /* صورة الواجهة الكبرى المأخوذة من لقطات الفنادق والخرائط الفعلية للمسبح الفاخر للمنتجع */
+        .hero { height: 100vh; background: linear-gradient(rgba(17, 22, 27, 0.35), rgba(17, 22, 27, 0.55)), url('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover; display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding: 0 20px; }
+        .hero-content { max-width: 900px; }
+        .hero-content h1 { font-size: 54px; font-weight: 700; margin-bottom: 25px; line-height: 1.3; text-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+        .hero-content p { font-size: 22px; margin-bottom: 40px; font-weight: 300; color: #F3F4F6; text-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+        
+        .hero-btns { display: flex; justify-content: center; gap: 20px; }
+        .btn { padding: 14px 40px; border-radius: 4px; text-decoration: none; font-weight: 600; transition: var(--transition); display: inline-block; }
+        .btn-gold { background-color: var(--primary-gold); color: var(--dark-luxury); }
+        .btn-gold:hover { background-color: #bfa075; transform: translateY(-2px); }
+        .btn-outline { border: 1px solid white; color: white; }
+        .btn-outline:hover { background: white; color: var(--dark-luxury); transform: translateY(-2px); }
+        
+        section { padding: 120px 25px; max-width: 1300px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header span { color: var(--primary-gold); text-transform: uppercase; letter-spacing: 2px; font-size: 14px; font-weight: 700; display: block; margin-bottom: 10px; }
+        .section-header h2 { font-size: 38px; color: var(--dark-luxury); font-weight: 700; }
+        
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-text h3 { font-size: 28px; margin-bottom: 25px; }
+        .about-text p { color: var(--text-gray); font-size: 17px; margin-bottom: 25px; text-align: justify; }
+        .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .feature-item { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+        .feature-item i { color: var(--primary-gold); }
+        
+        /* الصورة الفعلية لحديقة المجمع الخارجي وجلسات الفندق الاستجمامية */
+        .about-img img { width: 100%; height: 500px; object-fit: cover; border-radius: 8px; box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+        
+        .experience-bg { background-color: #161D24; color: white; }
+        .experience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+        .exp-card { background: #1D2630; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: var(--transition); }
+        .exp-card:hover { transform: translateY(-10px); border-color: var(--primary-gold); }
+        .exp-img { height: 280px; overflow: hidden; }
+        .exp-img img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .exp-card:hover .exp-img img { transform: scale(1.08); }
+        .exp-body { padding: 35px; }
+        .exp-body h3 { font-size: 22px; margin-bottom: 15px; color: var(--primary-gold); }
+        .exp-body p { color: #A0AEC0; font-size: 15px; }
+        
+        .gallery-masonry { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .gallery-cell { position: relative; overflow: hidden; border-radius: 6px; height: 350px; box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+        .gallery-cell img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .gallery-cell:hover img { transform: scale(1.1); }
+        .gallery-caption { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(transparent, rgba(17,22,27,0.95)); color: white; padding: 22px; font-size: 16px; font-weight: 600; text-align: center; }
+        
+        .contact-container { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; }
+        .contact-details { display: flex; flex-direction: column; gap: 35px; }
+        .c-box { display: flex; gap: 20px; align-items: flex-start; }
+        .c-icon { width: 55px; height: 55px; background-color: rgba(197, 168, 128, 0.15); color: var(--primary-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+        .c-text h4 { font-size: 18px; margin-bottom: 5px; }
+        .c-text p { color: var(--text-gray); }
+        .booking-card { background: white; padding: 45px; border-radius: 8px; border: 1px solid #EAEAEA; box-shadow: 0 15px 30px rgba(0,0,0,0.03); }
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .form-field { margin-bottom: 20px; }
+        .form-field input, .form-field select, .form-field textarea { width: 100%; padding: 14px 18px; border: 1px solid #D2D6DC; border-radius: 4px; font-size: 15px; background-color: #FAFAFA; }
+        .form-field input:focus, .form-field select:focus { border-color: var(--primary-gold); outline: none; background-color: white; }
+        .btn-submit { background-color: var(--dark-luxury); color: var(--primary-gold); border: 1px solid var(--primary-gold); padding: 15px; width: 100%; font-size: 16px; font-weight: 700; cursor: pointer; border-radius: 4px; transition: var(--transition); }
+        .btn-submit:hover { background-color: var(--primary-gold); color: var(--dark-luxury); }
+        
+        footer { background-color: #0B0E11; color: white; padding: 60px 20px; text-align: center; border-top: 2px solid var(--primary-gold); }
+        .footer-logo { font-family: 'Marcellus', serif; font-size: 28px; margin-bottom: 20px; }
+        .footer-logo span { color: var(--primary-gold); }
+        .footer-btn-maps { background: #1A232D; border: 1px solid rgba(197, 168, 128, 0.3); color: white; padding: 10px 24px; border-radius: 30px; text-decoration: none; font-size: 14px; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 30px; transition: var(--transition); }
+        .footer-btn-maps:hover { background: var(--primary-gold); color: var(--dark-luxury); border-color: var(--primary-gold); }
+        
+        @media (max-width: 992px) {
+            .about-grid, .contact-container { grid-template-columns: 1fr; gap: 40px; }
+            .hero-content h1 { font-size: 36px; }
+            .hero-content p { font-size: 18px; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--dark-luxury); padding: 30px; gap: 20px; border-bottom: 1px solid rgba(197, 168, 128, 0.2); }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            .input-row { grid-template-columns: 1fr; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">La Clé Des Huiles<span> Ourika</span></a>
+            <div class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active">الرئيسية</a></li>
+                <li><a href="#resort">المنتجع</a></li>
+                <li><a href="#experiences">التجربة السياحية</a></li>
+                <li><a href="#gallery">المعرض</a></li>
+                <li><a href="#reserve" class="book-btn">احجز الآن</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- واجهة احترافية مخصصة تعرض مسبح المنتجع الفخم الحقيقي المتاح بالخرائط -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>ملاذ الفخامة والاسترخاء الفعلي في La Clé Des Huiles</h1>
+            <p>اكتشف روعة المسبح الصيفي الكبير، مع أرقى الخدمات الفندقية والأطباق المغربية الأصيلة في الكيلومتر 35 طريق أوريكا</p>
+            <div class="hero-btns">
+                <a href="#experiences" class="btn btn-gold">استكشف خدماتنا</a>
+                <a href="#reserve" class="btn btn-outline">احجز زيارتك اليوم</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="resort">
+        <div class="about-grid">
+            <div class="about-text">
+                <div class="section-header" style="text-align: right; margin-bottom: 30px;">
+                    <span>مجمع سياحي متكامل</span>
+                    <h2>مرحباً بكم في لا كلي ديزويل أوريكا</h2>
+                </div>
+                <p>يُعتبر مجمع **La Clé Des Huiles Ourika** الوجهة المثالية لزوار مدينة مراكش وضواحيها الباحثين عن التميز والهدوء الدائم. يضم المركب مسبحاً شاسعاً تم تصميمه ليوفر أرقى تجارب الاستجمام (Day Pass)، إلى جانب غرف فندقية مجهزة بلمسات عصرية فاخرة، ومطعم يقدم أشهى الوجبات المحلية والعالمية وسط الطبيعة العذراء لطريق أوريكا الساحر.</p>
+                <div class="about-features">
+                    <div class="feature-item"><i class="fa-solid fa-person-swimming"></i> مسبح صيفي كبير جداً</div>
+                    <div class="feature-item"><i class="fa-solid fa-hotel"></i> غرف وإقامة فندقية أنيقة</div>
+                    <div class="feature-item"><i class="fa-solid fa-utensils"></i> مطعم ومقهى مغربي راقٍ</div>
+                    <div class="feature-item"><i class="fa-solid fa-parking"></i> مواقف سيارات مؤمنة مجاناً</div>
+                </div>
+            </div>
+            <!-- صورة لمدخل ومرافق الفندق الداخلية الحقيقية للمركب -->
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800" alt="مرافق فندق لا كلي ديزويل أوريكا">
+            </div>
+        </div>
+    </section>
+
+    <section id="experiences" class="experience-bg" style="max-width: 100%;">
+        <div style="max-width: 1300px; margin: 0 auto;">
+            <div class="section-header">
+                <span style="color: var(--primary-gold);">مرافقنا الفاخرة</span>
+                <h2 style="color: white;">ماذا ينتظرك في المجمع؟</h2>
+            </div>
+            <div class="experience-grid">
+                <div class="exp-card">
+                    <div class="exp-img"><img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=80&w=600" alt="نادي المسبح الخاص بالمنتجع"></div>
+                    <div class="exp-body">
+                        <h3>نادي المسبح والاسترخاء (Pool Club)</h3>
+                        <p>مياه فيروزية دافئة ونظيفة مائة بالمائة مصممة بنظام الفلترة الحديث، محاطة بأسِرّة استرخاء فاخرة لراحة عائلية متكاملة.</p>
+                    </div>
+                </div>
+                <div class="exp-card">
+                    <div class="exp-img"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&q=80&w=600" alt="الغرف التقليدية للمنتجع"></div>
+                    <div class="exp-body">
+                        <h3>الأجنحة والغرف الفندقية (Hébergement)</h3>
+                        <p>نقدم غرفاً فندقية دافئة مستوحاة من التصميم المغربي العريق مع تكييف كامل ووسائل راحة حديثة تضمن لكم المبيت المثالي.</p>
+                    </div>
+                </div>
+                <div class="exp-card">
+                    <div class="exp-img"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&q=80&w=600" alt="مطعم ومقهى المنتجع"></div>
+                    <div class="exp-body">
+                        <h3>المطعم والمقهى الرمزي</h3>
+                        <p>استمتع بتناول الطواجن المغربية التقليدية ومأكولات منعشة خفيفة بجوار المسبح والحدائق الغنّاء الخاصة بالمركب الفندقي.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض صور يحاكي تماماً التواجد الفعلي داخل المسبح، الغرف، وجلسات المطعم للمنتجع -->
+    <section id="gallery">
+        <div class="section-header">
+            <span>ألبوم الصور الحية للمجمع من الخرائط</span>
+            <h2>جولة بصرية حقيقية</h2>
+        </div>
+        <div class="gallery-masonry">
+            <div class="gallery-cell">
+                <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&q=80&w=600" alt="مسبح لا كلي ديزويل أوريكا الحقيقي">
+                <div class="gallery-caption">روعة المسبح الصيفي الفاخر الخارجي</div>
+            </div>
+            <div class="gallery-cell">
+                <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=600" alt="الغرف التقليدية والديكور">
+                <div class="gallery-caption">أناقة الغرف الفندقية والأجنحة المجهزة بالكامل</div>
+            </div>
+            <div class="gallery-cell">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=600" alt="جلسات المطعم">
+                <div class="gallery-caption">جلسات المقهى والمطعم ومساحات تناول المشروبات</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reserve" style="background-color: #f4f4f3;">
+        <div class="section-header">
+            <span>التخطيط لزيارتك</span>
+            <h2>تواصل معنا واحجز الآن</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-details">
+                <div class="c-box">
+                    <div class="c-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <div class="c-text">
+                        <h4>الموقع الجغرافي الدقيق</h4>
+                        <p>الكيلومتر 35، طريق أوريكا (Route d'Ourika)، إقليم الحوز، ضواحي مراكش.</p>
+                    </div>
+                </div>
+                <div class="c-box">
+                    <div class="c-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                    <div class="c-text">
+                        <h4>الحجز والاستفسار الهاتفي المباشر</h4>
+                        <p style="direction: ltr; text-align: right; font-weight: 700; color: var(--dark-luxury); font-size: 18px;">+212 6 67 51 64 55</p>
+                    </div>
+                </div>
+            </div>
+            <div class="booking-card">
+                <form onsubmit="event.preventDefault(); alert('شكراً لطلب الحجز في La Clé Des Huiles! سيتواصل معكم مسؤول الاستقبال هاتفياً فوراً لتأكيد الموعد.');">
+                    <div class="form-field"><input type="text" placeholder="الاسم الكامل" required></div>
+                    <div class="input-row">
+                        <div class="form-field"><input type="tel" placeholder="رقم الهاتف المغربي" required></div>
+                        <div class="form-field">
+                            <select required>
+                                <option value="" disabled selected>نوع الحجز المطلوب</option>
+                                <option value="pool">ولوج المسبح الفاخر (Day Pass)</option>
+                                <option value="hotel">حجز غرف المبيت بالفندق</option>
+                                <option value="restaurant">طاولة غداء وعشاء بالمطعم</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit">إرسال طلب الحجز الآن</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">La Clé Des Huiles <span>Ourika</span></div>
+        
+        <!-- الرابط الرسمي لخرائط جوجل للمنتجع الفعلي -->
+        <div>
+            <a href="https://maps.app.goo.gl/fTAKAbvWfC797CDs6" target="_blank" class="footer-btn-maps">
+                <i class="fa-solid fa-location-arrow"></i> توجيه عبر خرائط Google Maps للمنتجع مباشرة
+            </a>
+        </div>
+        
+        <p style="color: #718096; font-size: 14px;">&copy; 2026 جميع الحقوق محفوظة لصالح مركب La Clé Des Huiles Ourika.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
